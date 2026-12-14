@@ -1,0 +1,325 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.footer {
+    @include flex-center(column, flex-start, flex-start);
+    @include full-width;
+
+    font-family: $font-family-alt;
+    gap: 120px;
+
+    @media (max-width: $breakpoint-large) {
+        gap: 90px;
+    }
+
+    @media (max-width: $breakpoint-desktop) {
+        gap: 50px;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        gap: 30px;
+    }
+
+    &__benefits {
+        @include full-width;
+
+        min-height: 192px;
+        height: auto;
+        background-color: var(--color-bg-dark);
+        background-image: url('../assets/images/benefits/benefits-bg.svg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: var(--color-white);
+        padding: 37px 0 40px;
+        position: relative;
+        overflow: hidden;
+
+        &--container {
+            @include flex-center(column, flex-start, flex-start);
+
+            gap: 37px;
+
+            @media (max-width: $breakpoint-large) {
+                gap: 30px;
+            }
+
+            @media (max-width: $breakpoint-desktop) {
+                gap: 20px;
+            }
+        }
+
+        &-title {
+            font-size: $font-size-xl;
+            font-weight: $font-weight-bold;
+        }
+
+        &-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 90px;
+
+            @media (max-width: $breakpoint-large) {
+                gap: 50px;
+            }
+
+            @media (max-width: $breakpoint-desktop) {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+
+            @media (width < $breakpoint-tablet) {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+
+        .benefit-item {
+            @include flex-center(row, center, center);
+
+            gap: 20px;
+
+            img {
+                width: var(--icon-size-xxl);
+                height: var(--icon-size-xxl);
+                flex-shrink: 0;
+            }
+
+            p {
+                font-size: $font-size-base;
+                line-height: 1.4;
+                color: var(--color-bg-light);
+            }
+
+            @media (max-width: $breakpoint-large) {
+                gap: 15px;
+            }
+
+            @media (max-width: $breakpoint-desktop) {
+                gap: 10px;
+
+                img {
+                    width: var(--icon-size-xl);
+                    height: var(--icon-size-xl);
+                }
+            }
+
+            @media (max-width: $breakpoint-tablet) {
+                @include flex-center(row, flex-start, center);
+
+                gap: 20px;
+            }
+        }
+    }
+
+    &__main {
+        @include full-width;
+
+        background-color: var(--color-white);
+        color: var(--color-text-dark);
+
+        &--container {
+            @include flex-center(column, flex-start, center);
+            
+            padding-bottom: 46px;
+            gap: 110px;
+
+
+            @media (max-width: $breakpoint-large) {
+                padding-bottom: 36px;
+                gap: 90px;
+            }
+
+            @media (max-width: $breakpoint-desktop) {
+                padding-bottom: 26px;
+                gap: 50px;
+            }
+
+            @media (max-width: $breakpoint-tablet) {
+                gap: 30px;
+            }
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr minmax(373px, 40%);
+        gap: 40px 287px;
+
+
+        @media (max-width: $breakpoint-large) {
+            grid-template-columns: 43% 43%;
+            gap: 30px 14%;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            grid-template-columns: 56% 38%;
+            gap: 30px 6%;
+        }
+
+
+        @media (max-width: $breakpoint-tablet) {
+            @include full-width;
+            @include flex-center(column, flex-start, flex-start);
+        }
+    }
+
+    &__col {
+        display: flex;
+        flex-direction: column;
+
+        &--links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        @media (width <= 1400px) {
+            grid-template-columns: 1fr minmax(135px, 1fr) 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            gap: 10px;
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            @include full-width;
+
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+    }
+
+    &__title {
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        margin-bottom: 24px;
+
+
+        @media (max-width: $breakpoint-desktop) {
+            font-size: $font-size-s;
+            row-gap: 40px;
+        }
+
+        &--link {
+            &:hover {
+                color: var(--color-hover);
+            }
+        }
+    }
+
+    &__list {
+        @include flex-center(column, flex-start, flex-start);
+
+        gap: 12px;
+
+        a {
+            font-size: $font-size-s-base;
+            color: var(--color-text-dark);
+            transition: color var(--transition-fast);
+
+            &:hover {
+                color: var(--color-primary);
+            }
+        }
+    }
+
+    &__text {
+        font-size: $font-size-base;
+        color: var(--color-text-dark);
+    }
+
+    &__contacts-grid {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 32px 23px;
+
+        @media (max-width: $breakpoint-large) {
+            grid-template-columns: 190px 1fr;
+            gap: 22px 18px;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            @include flex-center(column, flex-start, flex-start);
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 12px;
+        }
+
+        li {
+            @include flex-center(row, flex-start, center);
+
+            gap: 12px;
+            font-size: $font-size-base;
+        }
+    }
+
+    &__contact-icon {
+         @include flex-center(row, center, center);
+
+        width: var(--icon-size-md);
+        height: var(--icon-size-md);
+        flex-shrink: 0;
+
+        img {
+            @include max-full-width;
+            @include max-full-height;
+
+            object-fit: contain;
+        }
+    }
+
+    .footer__contact-text {
+        @include full-width;
+        @include flex-center(row, flex-start, flex-start);
+
+        gap: 4px;
+
+        @media (max-width: $breakpoint-large) {
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            flex-direction: row;
+            gap: 2px;
+        }
+
+        @media (width< $breakpoint-tablet) {
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        &-label,
+        &-value {
+            font-weight: $font-weight-regular;
+            font-size: $font-size-lg;
+            font-family: $font-family-alt;
+            color: var(--color-black);
+
+            @media (max-width: $breakpoint-desktop) {
+                font-size: $font-size-base;
+            }
+        }
+    }
+
+    .footer__contact-schedule {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 6px;
+
+        @media (width < $breakpoint-tablet) {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__copyright {
+        text-align: center;
+        font-size: $font-size-sm;
+        color: var(--color-overlay-dark);
+    }
+}

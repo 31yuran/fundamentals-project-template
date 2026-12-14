@@ -1,0 +1,192 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.offer-banner {
+    position: relative;
+
+    @include full-width;
+
+    height: 407px;
+    background-color: var(--color-white);
+    margin: 0;
+
+    @media (max-width: $breakpoint-desktop) {
+        height: auto;
+    }
+
+    &__container {
+        @include flex-center(row, center, center);
+        @include full-width;
+
+        position: relative;
+        height: 407px;
+        overflow: hidden;
+        z-index: 2;
+        padding: 0 !important;
+
+        @media (max-width: $breakpoint-desktop) {
+            height: auto;
+        }
+    }
+
+    &__bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        @include full-width;
+        @include full-height;
+
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        z-index: 1;
+    }
+
+    &__content {
+        @include flex-center(row, center, center);
+        @include full-width;
+        @include full-height;
+
+        padding: 0 8%;
+        position: relative;
+        z-index: 3;
+        gap: 13%;
+
+
+        @media (max-width: $breakpoint-large) {
+            padding: 0 60px;
+            gap: 90px;
+        }
+
+        @media (max-width: $breakpoint-large) {
+            padding: 0 60px;
+            gap: 50px;
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            @include flex-center(column, flex-start, center);
+            @include full-height;
+
+            padding: 0 20px;
+            gap: 10px;
+            text-align: center;
+        }
+    }
+
+    &__col {
+        @include full-height;
+        @include flex-center(row, flex-end, center);
+
+        flex: 1;
+        padding: 29px 0 96px;
+
+        @media (max-width: $breakpoint-large) {
+            padding: 29px 0 66px;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            padding: 29px 0 46px;
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            padding: 29px 0 26px;
+        }
+
+        &--left {
+            @include full-height;
+            @include flex-center(column, space-between, flex-start);
+
+            @media (max-width: $breakpoint-tablet) {
+                @include flex-center(column, center, center);
+
+                gap: 20px;
+            }
+        }
+
+        &--right {
+            @include flex-center(column, flex-end, flex-start);
+            @include full-height;
+
+            gap: 30px;
+
+            @media (max-width: $breakpoint-desktop) {
+                gap: 25px;
+                text-align: center;
+                margin-top: auto;
+            }
+
+            @media (max-width: $breakpoint-tablet) {
+                @include flex-center(column, space-between, flex-start);
+
+                gap: 20px;
+            }
+        }
+    }
+
+    &__discount {
+        @include flex-center(row, center center);
+
+        font-size: $font-size-title-xxxxl;
+        font-weight: $font-weight-bold;
+        color: var(--color-white);
+        height: 272px;
+        
+        @media (max-width: $breakpoint-large) {
+            font-size: $font-size-title-xxxl;
+            height: 253px;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            height: 213px;
+            font-size: $font-size-title-xxl;
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            height: auto;
+            font-size: $font-size-title-xl-xxl;
+        }
+    }
+
+    &__subtitle {
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-regular;
+        color: var(--color-white);
+        margin-top: -10px;
+
+        @media (max-width: $breakpoint-large) {
+            font-size: $font-size-xl;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            font-size: $font-size-lg;
+        }
+    }
+
+    &__title {
+        font-size: $font-size-title-lg;
+        font-weight: $font-weight-bold;
+        color: var(--color-white);
+        line-height: 1;
+        text-align: left;
+
+        @media (max-width: $breakpoint-large) {
+            font-size: $font-size-title-s;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            font-size: $font-size-xxxl;
+        }
+    }
+
+    &__text {
+        font-size: $font-size-medium;
+        font-weight: $font-weight-regular;
+        color: var(--color-white);
+        text-align: left;
+
+        @media (max-width: $breakpoint-desktop) {
+            font-size: $font-size-base;
+        }
+    }
+}

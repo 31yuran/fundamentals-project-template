@@ -1,0 +1,87 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+
+.page-banner {
+    @include flex-center(row, center, center);
+    @include full-width;
+
+    position: relative;
+    min-height: 554px;
+    color: var(--color-white);
+    overflow: hidden;
+    text-align: center;
+
+    &--sm {
+        min-height: 229px;
+    }
+}
+
+.page-banner__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    @include full-width;
+    @include full-height;
+
+    z-index: 1;
+}
+
+.page-banner__image {
+    @include full-width;
+    @include full-height;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.page-banner__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    @include full-width;
+    @include full-height;
+    
+    background-color: rgb(0 0 0 / 45%);
+}
+
+.page-banner__container {
+    @include flex-center(row, center, center);
+
+    position: relative;
+    gap: 20px;
+    z-index: 2;
+}
+
+.page-banner__content {
+    max-width: 650px;
+}
+
+.page-banner__title {
+    font-size: $font-size-title-xl;
+    font-weight: $font-weight-bold;
+    color: var(--color-white);
+}
+
+.page-banner__description {
+    font-size: $font-size-medium;
+    font-weight: $font-weight-regular;
+    color: var(--color-white);
+}
+
+@media (max-width: $breakpoint-tablet) {
+    .page-banner {
+        min-height: 280px;
+    }
+
+    .page-banner__title {
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    .page-banner__description {
+        font-size: 0.875rem;
+    }
+}

@@ -1,0 +1,631 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.main {
+    &--product {
+        @include flex-center(column, center, flex-start);
+
+        margin-bottom: 100px;
+        gap: 100px;
+
+        @media (max-width: $breakpoint-large) {
+            gap: 60px;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            gap: 50px;
+            margin-top: 90px;
+        }
+    }
+}
+
+.product-details {
+    @include full-width;
+
+
+    &__container {
+        @include flex-center(column, flex-start, center);
+
+        gap: 77px;
+    }
+
+    &__layout {
+        @include full-width;
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        height: 1018px;
+        gap: 43px;
+        align-items: stretch;
+
+        @media (max-width: $breakpoint-desktop) {
+            grid-template-columns: minmax(310px, 1fr) 1fr;
+            height: auto;
+            align-items: start;
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+    }
+
+    &__gallery {
+        @include flex-center(column, flex-start, center);
+        @include full-width;
+
+        gap: 5px;
+        overflow: hidden;
+
+        @media (max-width: $breakpoint-tablet) {
+            display: grid;
+            grid-template-columns: 1fr minmax(0, 147px);
+            height: 450px;
+        }
+    }
+
+    &__main-image {
+        @include flex-center(row, center, center);
+
+        max-width: 645px;
+        height: 860px;
+
+        @include full-width;
+
+        background-color: var(--color-white);
+        overflow: hidden;
+
+        img {
+            @include full-width;
+            @include full-height;
+
+            object-fit: cover;
+            transition: transform var(--transition-base);
+        }
+
+        @media (max-width: $breakpoint-large) {
+            height: auto;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            height: var(--card-image-height);
+
+            @include full-width;
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            @include full-height;
+            @include full-width;
+        }
+
+    }
+
+    &__thumbnails {
+        @include flex-center(row, center, center);
+
+        gap: 16px;
+
+        @include full-width;
+
+        padding-bottom: 8px;
+
+        @media (max-width: $breakpoint-large) {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 147px);
+            justify-content: space-between;
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            @include flex-center(column, flex-start, center);
+
+            gap: 10px;
+
+            @include full-height;
+
+            overflow: hidden auto;
+            box-sizing: border-box;
+
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: var(--color-border-light);
+                border-radius: var(--border-radius-xm);
+
+                &:hover {
+                    background: var(--color-primary);
+                }
+            }
+        }
+    }
+
+    &__thumb {
+        flex: 0 0 148px;
+        width: 150px;
+        height: 148px;
+        background-color: transparent;
+        border: 2px solid transparent;
+        border-radius: var(--border-radius-sm);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        transition: border-color var(--transition-fast);
+
+        img {
+            @include max-full-width;
+            @include full-height;
+
+            object-fit: contain;
+        }
+
+        &:hover {
+            border-color: var(--color-primary);
+        }
+
+        &.active {
+            border-color: var(--color-primary);
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            flex: 0 0 90px;
+            width: 127px;
+            height: 127px;
+        }
+    }
+
+    &__info {
+        @include flex-center(column, flex-start, flex-start);
+        @include full-width;
+        @include full-height;
+
+        @media (max-width: $breakpoint-desktop) {
+            display: contents;
+        }
+    }
+
+    &__title {
+        font-size: $font-size-title;
+        font-weight: $font-weight-bold;
+        color: var(--color-black);
+        margin-bottom: 17px;
+    }
+
+    &__rating {
+        @include flex-center(row, flex-start, flex-start);
+
+        margin-bottom: 14px;
+    }
+
+    &__stars {
+        @include flex-center(row, flex-start, flex-start);
+
+        img {
+            width: var(--star-width);
+            height: var(--star-height);
+        }
+    }
+
+    &__meta {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        @media (max-width: $breakpoint-tablet) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+
+            #product-price {
+                order: 1;
+            }
+
+            .product-details__rating {
+                order: 2;
+            }
+        }
+    }
+
+    &__reviews-count {
+        font-size: $font-size-s;
+        font-weight: $font-weight-regular;
+        color: var(--color-text-dark);
+    }
+
+    &__price {
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-bold;
+        color: var(--color-black);
+        margin-bottom: 40px;
+
+        @media (max-width: $breakpoint-large) {
+            margin-bottom: 20px;
+        }
+    }
+
+    &__description {
+        @include flex-center(column, flex-start, flex-start);
+
+        gap: 39px;
+        font-size: $font-size-medium;
+        font-weight: $font-weight-regular;
+        color: var(--color-text-dark);
+
+        @media (max-width: $breakpoint-large) {
+            font-size: $font-size-base;
+            gap: 19px;
+        }
+    }
+
+    &__form {
+        @include flex-center(column, flex-start, flex-start);
+
+        gap: 29px;
+
+        @include full-width;
+        @include full-height;
+
+        margin-top: 69px;
+
+        @media (max-width: $breakpoint-large) {
+            margin-top: auto;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            height: auto;
+            margin-top: 20px;
+        }
+
+        @media (max-width: $breakpoint-tablet) {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+    &__option {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        @include full-width;
+
+        .form__sorting {
+            @include full-width;
+
+            &-select {
+                @include full-width;
+            }
+        }
+    }
+
+
+    &__bottom {
+        @include flex-center(column, flex-start, flex-start);
+
+        gap: 59px;
+        margin-top: auto;
+        height: 148px;
+
+        @include full-width;
+
+        @media (max-width: $breakpoint-large) {
+            margin-top: 10px;
+        }
+
+        @media (max-width: $breakpoint-desktop) {
+            grid-column: 1 / -1;
+            margin-top: 10px;
+            height: auto;
+            gap: 25px;
+        }
+    }
+
+    &__actions {
+        @include flex-center(row, flex-start, center);
+        @include full-width;
+
+        gap: 12px;
+
+    }
+
+    &__quantity {
+        flex-shrink: 0;
+
+        @media (max-width: $breakpoint-tablet) {
+            @include full-width;
+        }
+    }
+
+    &__add-btn {
+        flex: 1;
+        width: auto;
+
+        @media (max-width: $breakpoint-tablet) {
+            @include full-width;
+        }
+    }
+
+    &__payment {
+        @include flex-center(row, flex-start, center);
+
+        gap: 20px;
+        flex-wrap: wrap;
+
+        &-label {
+            font-size: $font-size-title-sm;
+            font-weight: $font-weight-bold;
+            color: var(--color-text-dark);
+        }
+
+        &-methods {
+            @include flex-center(row, flex-start, center);
+
+            gap: 30px;
+            flex-wrap: wrap;
+
+
+        }
+    }
+
+
+    &__tabs {
+        @include flex-center(column, flex-start, center);
+        @include full-width;
+
+        gap: 39px;
+    }
+
+    .tabs {
+        &__nav {
+            @include flex-center(row, center, center);
+
+            gap: 120px;
+
+            @media (max-width: $breakpoint-tablet) {
+                gap: 30px;
+            }
+        }
+
+        &__btn {
+            background: transparent;
+            border: none;
+            font-size: $font-size-medium;
+            font-weight: $font-weight-bold;
+            color: var(--color-black);
+            cursor: pointer;
+            position: relative;
+            transition: color var(--transition-fast);
+
+
+            &:hover,
+            &--active {
+                &::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -2px;
+                    left: 0;
+
+                    @include full-width;
+
+                    height: 2px;
+                    background-color: var(--color-primary);
+                }
+            }
+        }
+
+        &__content {
+            @include flex-center(column, flex-start, center);
+            @include full-width;
+
+            gap: 35px;
+        }
+
+        &__pane {
+            display: none;
+            font-size: $font-size-sm;
+            color: var(--color-text-dark);
+            line-height: 1.7;
+            flex-direction: column;
+            gap: 14px;
+
+            &--active {
+                display: flex;
+            }
+        }
+    }
+}
+
+.reviews-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    @include full-width;
+
+    gap: 146px;
+
+    @media (max-width: $breakpoint-tablet) {
+        grid-template-columns: 1fr;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    &--hide {
+        display: none;
+    }
+
+    &__title {
+        font-size: $font-size-medium;
+        font-weight: $font-weight-bold;
+        color: var(--color-black);
+
+    }
+
+
+    &__content {
+        @include full-width;
+        @include flex-center(column, flex-start, flex-start);
+
+        &--count {
+            margin-bottom: 92px;
+        }
+
+        &--list {
+            @include flex-center(column, flex-start, flex-start);
+
+        }
+    }
+}
+
+.review-card {
+    @include flex-center(row, flex-start, flex-start);
+    @include full-width;
+
+    gap: 25px;
+
+    &--list {
+        @include flex-center(column, flex-start, flex-start);
+        @include full-width;
+
+        gap: 35px;
+    }
+
+    &__avatar {
+        width: var(--avatar-size-sm);
+        height: var(--avatar-size-sm);
+
+        img {
+            border-radius: var(--border-radius-round);
+        }
+    }
+
+    &__info {
+        @include flex-center(column, flex-start, flex-start);
+        @include full-width;
+
+        gap: 29px;
+    }
+
+    &__header {
+        @include flex-center(row, space-between, flex-start);
+        @include full-width;
+    }
+
+    &__meta {
+        flex: 0 0 auto;
+        min-width: 0;
+
+        @include flex-center(row, flex-start, flex-start);
+
+        gap: 18px;
+
+        @media (width <=1424px) {
+            @include flex-center(column, flex-start, flex-start);
+
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+    }
+
+    &__stars {
+        @include flex-center(row, flex-start, flex-start);
+        @include full-width;
+    }
+
+
+    &__slash {
+        @media (width <=1424px) {
+            display: none;
+        }
+    }
+
+    &__rating {
+        flex: 0 0 auto;
+
+        @include flex-center(row, flex-end, flex-start);
+    }
+
+    &__text {
+        font-size: $font-size-medium;
+        font-weight: $font-weight-regular;
+        color: var(--color-black);
+    }
+
+}
+
+.add-review-container {
+    @include flex-center(column, flex-end, flex-start);
+    @include full-width;
+
+    gap: 20px;
+
+    &__subtitle {
+        font-size: $font-size-medium;
+        font-weight: $font-weight-regular;
+        color: var(--color-black);
+        margin-bottom: 9px;
+    }
+
+    &__rating-field {
+        @include flex-center(row, flex-start, center);
+        @include full-width;
+
+        gap: 16px;
+    }
+
+    &__title {
+        text-align: left;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    &__form-row {
+        @include flex-center(row, space-between, center);
+        @include full-width;
+
+        gap: 21px;
+        margin-top: 17px;
+    }
+
+}
+
+.star-rating {
+    @include flex-center(row, flex-start, center);
+    @include full-width;
+
+    gap: 4.6px;
+
+    img {
+        width: var(--star-width-xs);
+        height: var(--star-height);
+    }
+}
+
+#product-tab-details p:not(:last-child) {
+    margin-bottom: 35px;
+}
+
+.form__review{
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    &--field{
+            margin-top: 9px;
+        margin-bottom: 5px;
+    }
+
+    &--checkbox{
+        margin-top: 13px;
+        margin-bottom: 11px;
+    }
+}

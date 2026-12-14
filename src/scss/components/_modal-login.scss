@@ -1,0 +1,49 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.auth-modal {
+    @include full-width;
+    @include full-height;
+    @include flex-center(row, center, center);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base), visibility var(--transition-base);
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &__overlay {
+        @include full-width;
+        @include full-height;
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: var(--color-overlay-dark);
+    }
+
+    &__content {
+        position: relative;
+        background: var(--color-white);
+        padding: 40px;
+        width: 480px;
+        height: 384px;
+        z-index: 1;
+    }
+
+    &__close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+}

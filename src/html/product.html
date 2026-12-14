@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Project</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__container">
+            <div class="header__socials">
+                <a href="#" class="header__social-link" aria-label="Facebook">
+                    <img src="/assets/icons/social/facebook.svg" alt="Facebook icon">
+                </a>
+                <a href="#" class="header__social-link header__social-link--twitter" aria-label="twitter">
+                    <img src="/assets/icons/social/twitter.svg" alt="Twitter icon">
+                </a>
+                <a href="#" class="header__social-link header__social-link--instagram" aria-label="Instagram">
+                    <img src="/assets/icons/social/instagram.svg" alt="Instagram icon">
+                </a>
+            </div>
+
+            <a href="/index.html" class="header__logo">
+                <img src="/assets/icons/logo.svg" alt="BEST SHOP Luggage Logo" class="header__logo-img">
+                <span class="header__logo-text">BEST SHOP</span>
+            </a>
+
+            <div class="header__actions">
+                <a href="#" class="header__action-link header__account-link auth-modal-open" aria-label="Account">
+                    <img src="/assets/icons/ui/user.svg" alt="User account icon">
+                </a>
+                <a href="/html/cart.html" class="header__action-link header__cart-link" aria-label="Cart">
+                    <img src="/assets/icons/ui/shopping-cart.svg" alt="Shopping cart icon">
+                    <span class="cart-count">0</span>
+                </a>
+
+                <button class="header__burger" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <nav class="header__nav">
+            <div class="header__mobile-extras">
+                <a href="#" class="header__mobile-account auth-modal-open">
+                    <img src="/assets/icons/ui/user.svg" alt="User">
+                    <span>My Account</span>
+                </a>
+                <div class="header__mobile-socials">
+                    <a href="#" aria-label="Facebook"><img src="/assets/icons/social/facebook.svg" alt=""></a>
+                    <a href="#" aria-label="Twitter"><img src="/assets/icons/social/twitter.svg" alt=""></a>
+                    <a href="#" aria-label="Instagram"><img src="/assets/icons/social/instagram.svg" alt=""></a>
+                </div>
+            </div>
+            <div class="container">
+                <ul class="header__menu">
+                    <li><a href="/index.html">Home</a></li>
+                    <li>
+                        <a href="/html/catalog.html" class="catalog-link">
+                            Catalog
+                            <img src="/assets/icons/ui/arrow-down.svg" alt="Arrow" class="dropdown-icon">
+                        </a>
+                    </li>
+                    <li><a href="/html/about.html">About Us</a></li>
+                    <li><a href="/html/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="auth-modal" id="authModal">
+            <div class="auth-modal__overlay"></div>
+            <div class="auth-modal__content">
+                <div type="button" class="auth-modal__close" aria-label="Close modal"></button>
+                    <button type="button" class=" btn btn__close" aria-label="Close modal">
+                        ×
+                    </button>
+                </div>
+
+                <form class="form form__login">
+                    <div class="form__field">
+                        <label for="email" class="form__label--black-sm ">
+                            Email address
+                            <span class="form__input--pink-star">
+                                *
+                            </span></label>
+                        <input type="email" class="form__input form__input--pink" id="email" required>
+                    </div>
+
+                    <div class="form__field">
+                        <label for="password" class="form__label--black-sm ">
+                            Password
+                            <span class="form__input--pink-star">
+                                *
+                            </span></label>
+                        <div class="password-wrapper form__input form__input--pink form__input-with-icon">
+                            <input type="password" id="password" autocomplete="new-password" required>
+                            <button type="button" class="form__btn" aria-label="Account">
+                                <img src="../assets/icons/ui/eye.svg" alt="User account icon">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form__options">
+                        <label class="btn--checkbox">
+                            <input type="checkbox">
+                            <span class="checkbox-custom"></span>
+                            <span class="remember-text">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Your Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn__primary btn--width-full">LOG IN</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="main main--product">
+        <section class="container product-details">
+            <div class=" product-details__container">
+
+                <div class="product-details__layout">
+
+                    <div class="product-details__gallery">
+                        <div class="product-details__main-image">
+                            <img id="product-main-img" src="" alt="Product Preview">
+                        </div>
+                        <div class="product-details__thumbnails" id="product-thumbnails">
+                            <button type="button" class="product-details__thumb ${index === 0 ? 'active' : ''}"
+                                data-src="/assets/images/productsDetails/SU006_1.jpg">
+                                <img src="/assets/images/productsDetails/SU006_1.jpg" alt="Thumbnail 1">
+                            </button>
+                            <button type="button" class="product-details__thumb ${index === 0 ? 'active' : ''}"
+                                data-src="/assets/images/productsDetails/SU006_2.jpg">
+                                <img src=" /assets/images/productsDetails/SU006_2.jpg" alt="Thumbnail 2">
+                            </button>
+                            <button type="button" class="product-details__thumb ${index === 0 ? 'active' : ''}"
+                                data-src="/assets/images/productsDetails/SU006_3.jpg">
+                                <img src="/assets/images/productsDetails/SU006_3.jpg" alt="Thumbnail 3">
+                            </button>
+                            <button type="button" class="product-details__thumb ${index === 0 ? 'active' : ''}"
+                                data-src="/assets/images/productsDetails/SU006_4.jpg">
+                                <img src="/assets/images/productsDetails/SU006_4.jpg" alt="Thumbnail 4">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-details__info">
+                        <div class="product-details__overview">
+                            <h1 class="product-details__title" id="product-title">Product Details</h1>
+
+                            <div class="product-details__meta">
+                                <div class="product-details__rating">
+                                    <div class="product-details__stars" id="product-stars"></div>
+                                    <span class="product-details__reviews-count" id="product-reviews-count"></span>
+                                </div>
+
+                                <div class="product-details__price" id="product-price"></div>
+                            </div>
+
+                            <div class="product-details__description">
+                                <p>The new Global Explorer Max Comfort Suitcase Pro is a bold reimagining of
+                                    travel essentials, designed to elevate every journey. Made with at least 30%
+                                    recycled materials, its lightweight yet impact-resistant shell combines eco-
+                                    conscious innovation with rugged durability.
+                                </p>
+                                <p>
+                                    The ergonomic handle and GlideMotion spinner wheels ensure effortless
+                                    mobility while making a statement in sleek design. Inside, the modular
+                                    compartments and adjustable straps keep your belongings secure and
+                                    neatly organized, no matter the destination.
+                                </p>
+                            </div>
+                        </div>
+                        <form class="product-details__form" id="product-form">
+
+
+                            <div class="product-details__option">
+                                <span class="form__label">Size</span>
+                                <div class="form__sorting" id="customSelect">
+                                    <div class="form__sorting-current">
+                                        <span class="form__sorting-value" data-value="default">Default Sorting</span>
+                                        <img src="../assets/icons/ui/arrow-down.svg" alt="Arrow"
+                                            class="form__sorting-arrow">
+                                    </div>
+
+                                    <ul class="form__sorting-dropdown" id="select-size" aria-label="Choose Size">
+
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="product-details__option">
+                                <span class="form__label">Color</span>
+                                <div class="form__sorting">
+                                    <div class="form__sorting-current">
+                                        <span class="form__sorting-value" data-value="">Choose Color</span>
+                                        <img src="../assets/icons/ui/arrow-down.svg" alt="Arrow"
+                                            class="form__sorting-arrow">
+                                    </div>
+                                    <ul class="form__sorting-dropdown" id="select-color">
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="product-details__option">
+                                <span class="form__label">Category</span>
+                                <div class="form__sorting">
+                                    <div class="form__sorting-current">
+                                        <span class="form__sorting-value" data-value="">Choose Category</span>
+                                        <img src="../assets/icons/ui/arrow-down.svg" alt="Arrow"
+                                            class="form__sorting-arrow">
+                                    </div>
+                                    <ul class="form__sorting-dropdown" id="select-category">
+                                    </ul>
+                                </div>
+                            </div>
+
+
+                            <div class="product-details__bottom">
+
+                                <div class="product-details__actions">
+                                    <div class="btn__secondary btn--width-xs btn--height-md">
+                                        <button type="button" class="btn__secondary__qty-btn" id="qty-minus">-</button>
+                                        <input type="number" class="btn__secondary__qty-input" id="qty-input" value="1"
+                                            min="1" readonly>
+                                        <button type="button"
+                                            class="btn__secondary__qty-btn btn__secondary__qty-btn-plus"
+                                            id="qty-plus">+</button>
+                                    </div>
+
+                                    <button type="submit"
+                                        class="btn btn__primary btn--height-md product-details__add-btn">
+                                        Add To Cart
+                                    </button>
+                                </div>
+
+
+                                <div class="product-details__payment">
+                                    <span class="product-details__payment-label">Payment:</span>
+                                    <div class="product-details__payment-methods">
+                                        <span class="payment-badge">
+                                            <img src="../assets/icons/payment/visa-logo.svg" alt=""
+                                                class="payment__logo">
+                                        </span>
+                                        <span class="payment-badge">
+                                            <img src="../assets/icons/payment/american-express-logo.svg" alt=""
+                                                class="payment__logo">
+                                        </span>
+                                        <span class="payment-badge">
+                                            <img src="../assets/icons/payment/master-card-logo.svg" alt=""
+                                                class="payment__logo">
+                                        </span>
+                                        <span class="payment-badge">
+                                            <img src="../assets/icons/payment/paypal-logo.svg" alt=""
+                                                class="payment__logo">
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+
+                <div class="product-details__tabs tabs">
+                    <div class="tabs__nav">
+                        <button type="button" class="tabs__btn tabs__btn--active" data-tab="details">DETAILS</button>
+                        <button type="button" class="tabs__btn" data-tab="reviews">REVIEWS</button>
+                        <button type="button" class="tabs__btn" data-tab="shipping">SHIPPING POLICY</button>
+                    </div>
+
+                    <div class="tabs__content">
+                        <div class="tabs__pane tabs__pane--active" id="tab-details"></div>
+                        <div class="tabs__pane" id="tab-reviews"></div>
+                        <div class="tabs__pane" id="tab-shipping"></div>
+                    </div>
+
+                    <div class="reviews-section reviews-section--hide" id="review-section">
+                        <div class="reviews-section__content">
+                            <h3 class="reviews-section__title reviews-section__content--count" id="reviews-count">1 review for Global
+                                Explorer Max Comfort
+                                Suitcase Pro</h3>
+
+                            <div class="reviews-section__content--list">
+                                <div class="review-card--list" id="reviewTemplate"></div>
+                            </div>
+                        </div>
+
+                        <div class="add-review-container">
+                            <h3 class="reviews-section__title">Add Review</h3>
+                            <p class="add-review__subtitle">Your email address won't be shared with anybody. Required
+                                fields have the symbol <span>*</span></p>
+
+                            <form class="form form__review">
+                                <div class="add-review-container__rating-field">
+                                    <span class="form__label--black-s add-review-container__title">RATE PRODUCT</span>
+                                    <div class="star-rating" id="star-rating">
+                                        <label class="btn--checkbox-star star-rating__item" data-value="1" for="star-1" aria-label="1 star">
+                                            <input type="checkbox" id="star-1" aria-label="1 star">
+                                            <span class="checkbox-custom-star"></span>
+                                            <span class="visually-hidden">1 star</span>
+                                        </label>
+                                        <label class="btn--checkbox-star star-rating__item" data-value="2" for="star-2" aria-label="2 stars">
+                                            <input type="checkbox" id="star-2" aria-label="2 stars">
+                                            <span class="checkbox-custom-star"></span>
+                                            <span class="visually-hidden">2 stars</span>
+                                        </label>
+                                        <label class="btn--checkbox-star star-rating__item" data-value="3" for="star-3" aria-label="3 stars">
+                                            <input type="checkbox" id="star-3" aria-label="3 stars">
+                                            <span class="checkbox-custom-star"></span>
+                                            <span class="visually-hidden">3 stars</span>
+                                        </label>
+                                        <label class="btn--checkbox-star star-rating__item" data-value="4" for="star-4" aria-label="4 stars">
+                                            <input type="checkbox" id="star-4" aria-label="4 stars">
+                                            <span class="checkbox-custom-star"></span>
+                                            <span class="visually-hidden">4 stars</span>
+                                        </label>
+                                        <label class="btn--checkbox-star star-rating__item" data-value="5" for="star-5" aria-label="5 stars">
+                                            <input type="checkbox" id="star-5" aria-label="5 stars">
+                                            <span class="checkbox-custom-star"></span>
+                                            <span class="visually-hidden">5 stars</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+
+                                <div class="form__field form__review--field">
+                                    <textarea class="form__textarea form__input--pink" id="reviewText" placeholder=" "
+                                        required></textarea>
+                                    <label for="reviewText" class="form__field-placeholder">Your Review</label>
+                                </div>
+
+                                <div class="add-review-container__form-row">
+                                    <div class="form__field">
+                                        <input type="text" class="form__input form__input--pink" id="reviewerName"
+                                            placeholder=" " required>
+                                        <label for="reviewerName" class="form__field-placeholder">Your Name</label>
+                                    </div>
+                                    <div class="form__field">
+                                        <input type="email" class="form__input form__input--pink" id="reviewerEmail"
+                                            placeholder=" " required>
+                                        <label for="reviewerEmail" class="form__field-placeholder">Your Email</label>
+                                    </div>
+                                </div>
+
+                                <label class="btn--checkbox form__review--checkbox">
+                                    <input type="checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="remember-text">Save my name, email, and website in this browser for
+                                        when I leave another comment.</span>
+                                </label>
+
+                                <div class="form__review--btn"></div>
+                                <button type="submit"
+                                    class="btn btn__primary btn--width-xxs btn--text-xs btn--height-xs">SUBMIT</button>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+        </section>
+
+        <section class="section-grid">
+            <div class="container section-grid__container">
+                <div class="section-grid__header">
+                    <h2 class="section-grid__title section-grid__underline">You May Also Like</h2>
+                </div>
+                <div class="section-grid__grid" id="likes-section-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__benefits ">
+            <div class="container footer__benefits--container">
+                <h2 class="footer__benefits-title">Our Benefits</h2>
+                <div class="footer__benefits-grid">
+                    <div class="benefit-item">
+                        <img src="/assets/icons/benefits/benefit-plane.svg" alt="Plane">
+                        <p>Velit nisl sodales eget donec quis. volutpat orci.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <img src="/assets/icons/benefits/benefit-service.svg" alt="Service">
+                        <p>Dolor eu varius. Morbi fermentum velit nisl.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <img src="/assets/icons/benefits/benefit-coins.svg" alt="Coins">
+                        <p>Malesuada fames ac ante ipsum primis in faucibus.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <img src="/assets/icons/benefits/benefit-cap.svg" alt="Cap">
+                        <p>Nisl sodales eget donec quis. volutpat orci.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__main">
+            <div class="container footer__main--container">
+                <div class="footer__grid">
+                    <div class="footer__col  footer__col--links">
+                        <div class="footer__links-section">
+                            <a href="/html/about.html" class="footer__title footer__title--link">About Us</a>
+                            <ul class="footer__list">
+                                <li><a href="#">Organisation</a></li>
+                                <li><a href="#">Partners</a></li>
+                                <li><a href="#">Clients</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer__links-section">
+                            <h3 class="footer__title">Interesting Links</h3>
+                            <ul class="footer__list">
+                                <li><a href="#">Photo Gallery</a></li>
+                                <li><a href="#">Our Team</a></li>
+                                <li><a href="#">Socials</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer__links-section">
+                            <h3 class="footer__title">Achievements</h3>
+                            <ul class="footer__list">
+                                <li><a href="#">Winning Awards</a></li>
+                                <li><a href="#">Press</a></li>
+                                <li><a href="#">Our Amazing Clients</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer__col footer__col--contact">
+                        <a href="/html/contact.html" class="footer__title footer__title--link">Contact Us</a>
+                        <p class="footer__text">Bendum dolor eu varius. Morbi fermentum velitsodales egetonec. volutpat
+                            orci. Sed ipsum felis, tristique egestas et, convallis ac velitnascunsequat nec luctus.</p>
+                    </div>
+
+                    <div class="footer__col">
+                        <h3 class="footer__title">Shipping Information</h3>
+                        <p class="footer__text">Nulla eleifend pulvinar purus, molestie euismod odio imperdiet ac. Ut
+                            sit amet erat nec nibh rhoncus varius in non lorem. Donec interdum, lectus in convallis
+                            pulvinar, enim elit porta sapien, vel finibus erat felis sed neque. Etiam aliquet neque
+                            sagittis erat tincidunt aliquam.</p>
+                    </div>
+
+                    <div class="footer__col">
+                        <ul class="footer__contacts-grid">
+                            <li>
+                                <span class="footer__contact-icon">
+                                    <img src="/assets/icons/contact/phone.svg" alt="Phone">
+                                </span>
+                                <span class="footer__contact-text">
+                                    <span class="footer__contact-label">Phone:</span>
+                                    <span class="footer__contact-value">(+63) 236 6322</span>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="footer__contact-icon">
+                                    <img src="/assets/icons/contact/email.svg" alt="Email">
+                                </span>
+                                <span>public@news.com</span>
+                            </li>
+                            <li>
+                                <span class="footer__contact-icon">
+                                    <img src="/assets/icons/contact/clock.svg" alt="Clock">
+                                </span>
+                                <span class="footer__contact-schedule">
+                                    <span class="footer__contact-label">Mon - Fri:</span>
+                                    <span class="footer__contact-value">10am - 6pm</span>
+                                    <span class="footer__contact-label">Sat - Sun:</span>
+                                    <span class="footer__contact-value">10am - 6pm</span>
+                                </span>
+                            </li>
+                            <li>
+                                <span class="footer__contact-icon">
+                                    <img src="/assets/icons/contact/location.svg" alt="Location">
+                                </span>
+                                <span>639 Jade Valley,<br> Washington Dc</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer__copyright">
+                    <p>© Copyright 2025</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="../js/product.js"></script>
+    <script src="../js/header.js" defer></script>
+</body>
+
+</html>
